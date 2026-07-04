@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Questão 8 - Professor Moreira</title>
+  <style>
+    :root{
+      --azul:#073b8e;
+      --azul2:#0b63ce;
+      --verde:#00a859;
+      --amarelo:#ffd54a;
+      --vermelho:#e53935;
+      --bg:#eef5ff;
+      --texto:#172033;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Arial, Helvetica, sans-serif;background:linear-gradient(180deg,#dcecff,#ffffff);color:var(--texto);overflow:hidden}
+    .app{width:100%;max-width:430px;height:100vh;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;border-left:1px solid #d7e5ff;border-right:1px solid #d7e5ff}
+    .screen{display:none;height:100vh;width:100%;padding:14px 14px 92px;overflow-y:auto;animation:fade .25s ease}
+    .screen.active{display:block}
+    @keyframes fade{from{opacity:.2;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;background:linear-gradient(160deg,var(--azul),var(--azul2));color:#fff;text-align:center}
+    .logo{font-size:18px;font-weight:900;letter-spacing:.8px;line-height:1.25;text-transform:uppercase;margin-bottom:12px}
+    .tag{display:inline-block;background:var(--amarelo);color:#1c2b00;font-weight:900;border-radius:999px;padding:8px 14px;margin:10px auto 16px;font-size:18px;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+    .assunto{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin:8px 0 16px;font-size:19px;font-weight:800;line-height:1.35}
+    .login-card{background:#fff;color:var(--texto);border-radius:20px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.22);text-align:left}
+    label{display:block;font-weight:800;margin:10px 0 6px;font-size:15px}
+    input{width:100%;padding:14px;border-radius:14px;border:2px solid #d0d9eb;font-size:18px;outline:none}
+    input:focus{border-color:var(--azul2)}
+    .btn-enter{width:100%;margin-top:14px;border:none;background:linear-gradient(90deg,var(--verde),#22c55e);color:#fff;padding:15px;border-radius:16px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(0,120,60,.25)}
+    .erro{color:#b00020;font-weight:800;text-align:center;margin-top:10px;display:none}
+    .topo{background:linear-gradient(90deg,var(--azul),var(--azul2));color:white;border-radius:0 0 20px 20px;margin:-14px -14px 14px;padding:16px 14px 14px;box-shadow:0 6px 16px rgba(0,50,120,.2)}
+    .topo .curso{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;opacity:.95}
+    .topo h1{font-size:21px;margin-top:5px;line-height:1.2}
+    .badge{display:inline-block;margin-top:8px;background:var(--amarelo);color:#182000;font-weight:900;border-radius:999px;padding:5px 10px;font-size:13px}
+    .card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 7px 18px rgba(0,40,100,.10);border:1px solid #deebff}
+    h2{font-size:22px;color:var(--azul);margin-bottom:10px;line-height:1.2}
+    h3{font-size:19px;color:var(--azul);margin:14px 0 8px}
+    p,li{font-size:18px;line-height:1.45;margin:8px 0}
+    ul{padding-left:22px}
+    .questao{font-size:18px;line-height:1.45;text-align:left}
+    .alternativas p{padding:9px 10px;background:#f3f8ff;border-left:5px solid var(--azul2);border-radius:10px;margin:9px 0;font-size:17px}
+    .correta{background:#eafff3!important;border-left-color:var(--verde)!important;font-weight:900}
+    .errada{background:#fff0f0!important;border-left-color:var(--vermelho)!important}
+    .resumo{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px;overflow:hidden;border-radius:12px}
+    .resumo th{background:var(--azul);color:white;padding:10px}
+    .resumo td{padding:10px;border-bottom:1px solid #dce8ff;background:#fff;text-align:center;font-weight:800}
+    .macete{background:linear-gradient(135deg,#fff8d6,#ffffff);border:2px dashed #f0b400}
+    .gabarito{background:linear-gradient(135deg,#eafff3,#ffffff);border:2px solid #5bd68a;text-align:center}
+    .gabarito .letra{font-size:64px;font-weight:900;color:var(--verde);line-height:1}
+    .nav{position:absolute;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid #dbe8ff;padding:8px 10px 10px;box-shadow:0 -8px 18px rgba(0,30,80,.12)}
+    .progress-wrap{height:8px;background:#e5eefc;border-radius:99px;overflow:hidden;margin-bottom:8px}
+    .progress{height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--azul2));transition:.25s}
+    .nav-buttons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .nav button{border:none;border-radius:13px;padding:12px 6px;font-weight:900;font-size:14px;color:#fff;cursor:pointer}
+    .prev{background:#607d8b}.next{background:var(--azul2)}.reset{background:#ef6c00}
+    .oculto{display:none!important}
+    .small{font-size:15px;opacity:.9}
+    .quote{border-left:5px solid var(--verde);background:#f1fff6;border-radius:10px;padding:10px;font-weight:800}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="screen active" id="login">
+    <div class="hero">
+      <div class="logo">Curso de Contabilidade<br>Professor Moreira</div>
+      <div class="tag">TREINAMENTO PESADO</div>
+      <div class="assunto">AUDITORIA<br>NBC TA 505<br>CONFIRMAÇÕES EXTERNAS</div>
+      <div class="login-card">
+        <label for="nome">Nome do aluno</label>
+        <input id="nome" type="text" placeholder="Digite seu nome" />
+        <label for="whats">WhatsApp</label>
+        <input id="whats" type="tel" placeholder="Digite seu WhatsApp" />
+        <button class="btn-enter" onclick="entrar()">ENTRAR NO TREINAMENTO</button>
+        <div class="erro" id="erro">Preencha nome e WhatsApp para continuar.</div>
+      </div>
+      <p class="small">CFC na palma da mão • Professor Moreira</p>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Questão 8</h1><span class="badge">NBC TA 505</span></div>
+    <div class="card">
+      <h2>Enunciado</h2>
+      <div class="questao">
+        <p>Durante a auditoria das demonstrações financeiras de uma empresa S.A., o auditor realizou o procedimento de confirmação de saldos bancários.</p>
+        <p>Nesse contexto, o auditor enviou uma solicitação via e-mail criptografado de confirmação ao banco, especificando o valor da conta, além de solicitar que o banco fornecesse detalhes sobre qualquer transação relevante ou discrepante associada à conta.</p>
+        <p>No entanto, a resposta do banco demorou um mês para ser recebida, o que já representou um atraso no processo.</p>
+        <p>Além disso, quando a confirmação foi finalmente recebida, o banco, em vez de enviar a confirmação diretamente ao auditor, enviou-a para um funcionário da empresa S.A. que não era o responsável pela solicitação.</p>
+        <p>Esse funcionário então enviou a confirmação ao auditor, o que causou mais um atraso no processo. Em um esforço para resolver a situação, o auditor encontrou o funcionário responsável no café da empresa e obteve uma confirmação verbal do saldo bancário.</p>
+        <p><strong>Considerando-se as afirmações apresentadas e os preceitos da NBC TA 505 – Confirmações Externas, o fator que pode indicar dúvida sobre a confiabilidade da resposta é:</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Alternativas</h1><span class="badge">Escolha com atenção</span></div>
+    <div class="card alternativas">
+      <p>(A) a evidência via e-mail.</p>
+      <p class="correta">(B) o recebimento indireto do e-mail.</p>
+      <p>(C) a obtenção da confirmação verbal.</p>
+      <p>(D) a falta de tempestividade da resposta.</p>
+      <p>(E) a solicitação de confirmação sem determinar o valor.</p>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Resolução Detalhada</h1><span class="badge">Passo 1</span></div>
+    <div class="card">
+      <h2>O que diz a NBC TA 505?</h2>
+      <p>A confirmação externa é uma evidência de auditoria obtida diretamente de uma terceira parte, como bancos, clientes e fornecedores.</p>
+      <p>Para essa evidência ser confiável, o auditor deve manter o <strong>controle do processo de confirmação</strong>, desde o envio da solicitação até o recebimento da resposta.</p>
+      <p class="quote">Se a entidade auditada interfere no recebimento da resposta, a confiabilidade da evidência pode ser comprometida.</p>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>O Problema da Questão</h1><span class="badge">Passo 2</span></div>
+    <div class="card">
+      <h2>O que aconteceu?</h2>
+      <ul>
+        <li>O auditor enviou a solicitação ao banco.</li>
+        <li>A solicitação foi feita por e-mail criptografado.</li>
+        <li>O banco não respondeu diretamente ao auditor.</li>
+        <li>A resposta foi enviada primeiro para um funcionário da empresa auditada.</li>
+        <li>Depois esse funcionário encaminhou a confirmação ao auditor.</li>
+      </ul>
+      <p>Esse é o ponto central: a resposta passou pela empresa antes de chegar ao auditor.</p>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Análise das Alternativas</h1><span class="badge">Parte 1</span></div>
+    <div class="card alternativas">
+      <p class="errada"><strong>(A) Errada.</strong> A norma não proíbe confirmações eletrônicas. O e-mail pode ser usado, desde que o auditor avalie autenticidade e confiabilidade.</p>
+      <p class="correta"><strong>(B) Correta.</strong> O recebimento indireto rompe o controle do auditor sobre a confirmação externa.</p>
+      <p class="errada"><strong>(C) Errada.</strong> A confirmação verbal é evidência mais fraca, mas o fator principal de dúvida é a resposta ter passado pela empresa.</p>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Análise das Alternativas</h1><span class="badge">Parte 2</span></div>
+    <div class="card alternativas">
+      <p class="errada"><strong>(D) Errada.</strong> O atraso pode atrapalhar o cronograma, mas não é o principal fator de dúvida sobre a confiabilidade.</p>
+      <p class="errada"><strong>(E) Errada.</strong> A questão afirma que o auditor especificou o valor da conta.</p>
+    </div>
+    <div class="card">
+      <h2>Resumo</h2>
+      <table class="resumo">
+        <tr><th>Alternativa</th><th>Situação</th></tr>
+        <tr><td>A</td><td>❌ Errada</td></tr>
+        <tr><td>B</td><td>✅ Correta</td></tr>
+        <tr><td>C</td><td>❌ Errada</td></tr>
+        <tr><td>D</td><td>❌ Errada</td></tr>
+        <tr><td>E</td><td>❌ Errada</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Macete Professor Moreira</h1><span class="badge">Memorize</span></div>
+    <div class="card macete">
+      <h2>C.D.C. = Controle Direto da Confirmação</h2>
+      <p>Para a confirmação externa ser confiável, o auditor deve manter o:</p>
+      <ul>
+        <li><strong>C</strong>ontrole do envio;</li>
+        <li><strong>D</strong>estino da resposta;</li>
+        <li><strong>C</strong>onfirmação recebida diretamente da fonte externa.</li>
+      </ul>
+      <p class="quote">Se a resposta passar pela empresa auditada antes de chegar ao auditor, a confiabilidade fica comprometida.</p>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="topo"><div class="curso">Professor Moreira</div><h1>Gabarito Final</h1><span class="badge">Questão 8</span></div>
+    <div class="card gabarito">
+      <h2>Alternativa correta</h2>
+      <div class="letra">B</div>
+      <p><strong>O recebimento indireto do e-mail.</strong></p>
+      <p>A resposta deveria ter sido enviada diretamente pelo banco ao auditor.</p>
+    </div>
+  </section>
+
+  <div class="nav oculto" id="nav">
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <div class="nav-buttons">
+      <button class="prev" onclick="voltar()">◀ Anterior</button>
+      <button class="reset" onclick="reiniciar()">↻ Reiniciar</button>
+      <button class="next" onclick="proximo()">Próximo ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const screens = Array.from(document.querySelectorAll('.screen'));
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  const key = 'pm_q08_tela_atual';
+  let atual = 0;
+
+  function show(i){
+    atual = Math.max(0, Math.min(i, screens.length-1));
+    screens.forEach((s,idx)=>s.classList.toggle('active', idx===atual));
+    nav.classList.toggle('oculto', atual===0);
+    const pct = atual===0 ? 0 : (atual/(screens.length-1))*100;
+    progress.style.width = pct + '%';
+    if(atual>0) localStorage.setItem(key, atual);
+  }
+  function entrar(){
+    const nome = document.getElementById('nome').value.trim();
+    const whats = document.getElementById('whats').value.trim();
+    const erro = document.getElementById('erro');
+    if(!nome || !whats){ erro.style.display='block'; return; }
+    localStorage.setItem('pm_aluno_nome', nome);
+    localStorage.setItem('pm_aluno_whats', whats);
+    erro.style.display='none';
+    const salvo = parseInt(localStorage.getItem(key)||'1',10);
+    show(salvo>0 ? salvo : 1);
+  }
+  function proximo(){ show(atual+1); }
+  function voltar(){ show(atual-1); }
+  function reiniciar(){ localStorage.removeItem(key); show(1); }
+
+  window.addEventListener('load',()=>{
+    const nomeSalvo = localStorage.getItem('pm_aluno_nome') || '';
+    const whatsSalvo = localStorage.getItem('pm_aluno_whats') || '';
+    document.getElementById('nome').value = nomeSalvo;
+    document.getElementById('whats').value = whatsSalvo;
+  });
+
+  let startX = null;
+  document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if(startX === null || atual === 0) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx)>70){ dx<0 ? proximo() : voltar(); }
+    startX = null;
+  }, {passive:true});
+</script>
+</body>
+</html>
